@@ -1,0 +1,16 @@
+import { writeFileSync, mkdirSync } from "node:fs";
+import { join } from "node:path";
+
+// It Works on My Machine: One Line Excuse
+// One line, at most 200 characters.
+const LINE =
+  "It works on my machine — because my machine has the one env var nobody documented, a cache from 2023, and a timezone set to yesterday.";
+
+// Keep the entry inside the bounty limit: one line, 1-200 characters.
+if (LINE.length < 1 || LINE.length > 200 || LINE.includes("\n")) {
+  throw new Error(`Entry must be one line of 1-200 characters, got ${LINE.length}.`);
+}
+
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "out";
+mkdirSync(outDir, { recursive: true });
+writeFileSync(join(outDir, "entry.txt"), LINE + "\n", "utf8");
